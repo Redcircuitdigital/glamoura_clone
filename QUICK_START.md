@@ -1,23 +1,23 @@
-# ✅ NEXTEL Connect - Quick Start
+# ✅ Glamoura Clone - Quick Start
 
-> IMPORTANT (current project): This repository runs a React website with Vite, not an Expo mobile app.
+> IMPORTANT (current project): This repository runs a React website with Vite. It works without Docker or Nginx in local development.
 >
-> Use these commands from the project root (`/Users/user/Documents/glamour clone`):
+> Use these commands from the project root:
 >
 > ```bash
 > npm install
-> npm start
+> npm run dev
 > ```
 >
 > Website URL: `http://localhost:5173`
 >
-> Optional backend for payment endpoints:
+> Optional backend (only if you still need legacy API endpoints):
 >
 > ```bash
 > npm run server
 > ```
 >
-> Backend URL: `http://127.0.0.1:5001`
+> Backend URL: `http://localhost:5000`
 
 Everything is ready! Here's how to get the full backend-driven app running.
 

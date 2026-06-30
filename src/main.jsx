@@ -147,16 +147,36 @@ function playPopupSound() {
 }
 
 function App() {
+  const pageFromLocation = () => {
+    const hashPath = String(window.location.hash || '').replace(/^#/, '');
+    const path = hashPath || window.location.pathname;
+    if (path.includes('how-it-works')) return 'how-it-works';
+    if (path.includes('payment')) return 'payment';
+    if (path.includes('dashboard') || path.includes('register')) return 'register';
+    return 'home';
+  };
+
   const [user, setUser] = useState(null);
   const [showModal, setShowModal] = useState(false);
   const [activationAmount, setActivationAmount] = useState(defaultActivationAmount);
-  const [page, setPage] = useState(() => {
-    if (window.location.pathname.includes('how-it-works')) return 'how-it-works';
-    if (window.location.pathname.includes('dashboard')) return 'register';
-    if (window.location.pathname.includes('payment')) return 'payment';
-    if (window.location.pathname.includes('register')) return 'register';
-    return 'home';
-  });
+  const [page, setPage] = useState(pageFromLocation);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPage(pageFromLocation());
+    };
+
+    const handleHashChange = () => {
+      setPage(pageFromLocation());
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', handleHashChange);
+    return () => {
+      window.removeEventListener('popstate', handlePopState);
+      window.removeEventListener('hashchange', handleHashChange);
+    };
+  }, []);
 
   useEffect(() => {
     const savedUser = localStorage.getItem('glamourUser');
@@ -180,13 +200,13 @@ function App() {
 
   function openRegister() {
     setPage('register');
-    window.history.pushState({}, '', '/register');
+    window.location.hash = '/register';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openHowItWorks() {
     setPage('how-it-works');
-    window.history.pushState({}, '', '/how-it-works');
+    window.location.hash = '/how-it-works';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -194,13 +214,13 @@ function App() {
     setShowModal(false);
     setActivationAmount(amount);
     setPage('payment');
-    window.history.pushState({}, '', '/payment.html');
+    window.location.hash = '/payment';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function openDashboard() {
     setPage('register');
-    window.history.pushState({}, '', '/register');
+    window.location.hash = '/register';
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
